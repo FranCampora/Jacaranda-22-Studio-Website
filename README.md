@@ -197,6 +197,8 @@ docker compose up --build
 - Carga de archivos de audio .wav y .mp3 en la mejor calidad posible a 44.1 khz y a 48khz.
 - Agregar un reproductor de audio para escuchar los archivos de audio cargados en la pagina web.
 - Implementar un sistema de pagos para que los usuarios puedan pagar por hora de estudio musical, y que el sistema genere un recibo de pago para cada transacción realizada.
+- pruebas de smoke test, stress test y performance test para el backend y frontend.
+- prevenir ataque de muchisimas requests
 
 
 ## Aclaracion sobre las ramas

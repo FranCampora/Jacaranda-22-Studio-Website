@@ -31,3 +31,15 @@ on:
                 - name: Run tests
                   run: npm test -- --ci
                   working-directory: ./backend/test
+
+                # =====================================================================
+                # PASOS OPCIONALES / FUTUROS: SMOKE & SECURITY TESTS
+                # Descomentar cuando desees correr suites específicas en el pipeline:
+                # =====================================================================
+                # - name: Run backend smoke tests
+                #   run: npm run test:smoke
+                #   working-directory: ./backend
+                #
+                # - name: Run security tests (Cookies, SQLi, Spoofing, Buffer Overflow)
+                #   run: npm run test:security
+                #   working-directory: ./backend
