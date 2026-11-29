@@ -1,45 +1,52 @@
 name: Backend Node Express CI/CD
 
+# Disparadores: se ejecuta en push a main y dev_Fran cuando hay cambios en el backend o en este workflow
 on:
-    push:
-        branches: [ "main", "dev_Fran" ]
-        paths: 
-            - 'backend/**'
-            - '.github/workflows/backend-node-express.yml'
-        
-    jobs:
-        test:
-            runs-on: ubuntu-latest
-            defaults:
-                run:
-                    working-directory: ./backend
-            steps:
-                - name: Checkout repository
-                  uses: actions/checkout@v4
-                
-                - name: Set up Node.js
-                  uses: actions/setup-node@v4
-                  with:
-                    node-version: '21'
-                    cache: 'npm'
-                    cache-dependency-path: ./backend/package-lock.json
+  push:
+    branches: [ "main", "dev_Fran" ]
+    paths: 
+      # Corregido: se añade 'src/' para que coincida con la estructura real del repositorio
+      - 'src/backend/**'
+      - '.github/workflows/backend-node-express.yml'
 
-                - name: Install dependencies
-                  run: npm ci
-                  working-directory: ./backend
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # Define la carpeta de trabajo por defecto para todos los comandos run de este job
+    defaults:
+      run:
+        working-directory: ./src/backend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Usamos Node 22 (recomendado por soporte nativo de node:sqlite)
+          node-version: '22'
+          cache: 'npm'
+          # Corregido: ruta al package-lock.json dentro de src/backend/
+          cache-dependency-path: ./src/backend/package-lock.json
 
-                - name: Run tests
-                  run: npm test -- --ci
-                  working-directory: ./backend/test
+      - name: Install dependencies
+        # Instala dependencias limpias según package-lock.json
+        run: npm ci
 
-                # =====================================================================
-                # PASOS OPCIONALES / FUTUROS: SMOKE & SECURITY TESTS
-                # Descomentar cuando desees correr suites específicas en el pipeline:
-                # =====================================================================
-                # - name: Run backend smoke tests
-                #   run: npm run test:smoke
-                #   working-directory: ./backend
-                #
-                # - name: Run security tests (Cookies, SQLi, Spoofing, Buffer Overflow)
-                #   run: npm run test:security
-                #   working-directory: ./backend
+      - name: Run code linter (ESLint)
+        # Se ejecuta antes de los tests para atrapar errores estáticos y de sintaxis inmediatamente
+        run: npm run lint
+
+      - name: Run unit & integration tests
+        # Corregido: se ejecuta en ./src/backend (donde está package.json), no en ./src/backend/test
+        run: npm test -- --ci
+
+      # =====================================================================
+      # SUITES DE TESTING ADICIONALES (OPCIONALES / FUTURAS)
+      # Descomenta estos bloques si deseas validar smoke y seguridad por separado en CI:
+      # =====================================================================
+      # - name: Run backend smoke tests
+      #   run: npm run test:smoke
+      #
+      # - name: Run security tests (Cookies, SQLi, Spoofing, Buffer Overflow)
+      #   run: npm run test:security

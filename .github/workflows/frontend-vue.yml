@@ -1,33 +1,45 @@
 name: Frontend Vue CI/CD
 
+# Disparadores: se ejecuta en push a main y dev_Fran cuando hay cambios en el frontend o en este workflow
 on:
-    push:
-        branches: [ "main", "dev_Fran" ]
-        paths: 
-            - 'frontend/**'
-            - '.github/workflows/frontend-vue.yml'
-        
-    jobs:
-        build:
-            runs-on: ubuntu-latest
-            defaults:
-                run:
-                    working-directory: ./frontend
-            steps:
-                - name: Checkout repository
-                  uses: actions/checkout@v4
-                
-                - name: Set up Node.js
-                  uses: actions/setup-node@v4
-                  with:
-                    node-version: '21'
-                    cache: 'npm'
-                    cache-dependency-path: ./frontend/package-lock.json
+  push:
+    branches: [ "main", "dev_Fran" ]
+    paths: 
+      # Corregido: se añade 'src/' para que coincida con la estructura real del repositorio
+      - 'src/frontend/**'
+      - '.github/workflows/frontend-vue.yml'
 
-                - name: Install dependencies
-                  run: npm ci
-                  working-directory: ./frontend
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Define la carpeta de trabajo por defecto para todos los comandos run de este job
+    defaults:
+      run:
+        working-directory: ./src/frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          # Corregido: ruta exacta al package-lock.json del frontend
+          cache-dependency-path: ./src/frontend/package-lock.json
 
-                - name: Run tests
-                  run: npm test -- --ci
-                  working-directory: ./frontend/test
+      - name: Install dependencies
+        run: npm ci
+
+      # Corregido: Vite/Vue compila la aplicación para producción ('npm run build')
+      # Esto valida que no haya errores de sintaxis en templates de Vue, imports rotos o fallas de empaquetado.
+      - name: Build frontend (Vite)
+        run: npm run build
+
+      # =====================================================================
+      # PRUEBAS UNITARIAS DE FRONTEND (FUTURAS)
+      # Actualmente no hay runner de test configurado en frontend (Jest/Vitest).
+      # Cuando configures "test" en src/frontend/package.json, descomenta este paso:
+      # =====================================================================
+      # - name: Run frontend tests
+      #   run: npm test -- --ci

@@ -1,75 +1,55 @@
 name: Docker Image CI Build
 
 on:
-    #pull_request:
-    #    branches: [ "main" ] #en PR contruye pero no publica en main
-    push:
-        branches: [ "*" ]
-    workflow_dispatch:
-
+  # Opcional: Descomentar si deseas verificar que las imágenes Docker compilen en cada Pull Request a main
+  # pull_request:
+  #   branches: [ "main" ]
+  push:
+    branches: [ "main" ] # Se recomienda limitar a main para no compilar innecesariamente en cualquier branch
+  workflow_dispatch:      # Permite disparar la compilación manualmente desde la pestaña Actions en GitHub
 
 jobs:
-    #build_pr:
-    #    if: github.event_name == 'pull_request'
-    #    name: Build Docker Image for PR
-    #    runs-on: ubuntu-latest
-    #    steps:
-    #        
-    #    - name: Checkout repository
-    #      uses: actions/checkout@v3 #esta version a que refiere?
-    #    
-    #    
-    #    - name: Set up Docker Buildx
-    #      uses: docker/setup-buildx-action@v3
-    #    
-    #    - name: Build backend image (no push)
-    #      uses: docker/build-push-action@v6
-    #      with:
-    #        context: ./backend
-    #        file: ./backend/Dockerfile
-    #        push: false
-    #        tags: jacaranda22/backend:pr-${{ github.event.pull_request.number }}
+  publish_build_main:
+    name: Build (and Publish) Docker Images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    #    - name: Build frontend image (no push)
-    #      uses: docker/build-push-action@v6
-    #      with:
-    #        context: ./frontend
-    #        file: ./frontend/Dockerfile
-    #        push: false
-    #        tags: jacaranda22/frontend:pr-${{ github.event.pull_request.number }}
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
+      # =========================================================================
+      # AUTENTICACIÓN EN DOCKERHUB (REQUERIDO PARA 'push: true')
+      # Para publicar imágenes en DockerHub necesitas configurar estos Secrets en GitHub:
+      # Repositorio -> Settings -> Secrets and variables -> Actions:
+      #   1. DOCKER_USERNAME: tu usuario de DockerHub
+      #   2. DOCKER_PASSWORD: un Access Token personal generado en DockerHub
+      # Cuando tengas esos Secrets, descomenta las líneas siguientes y cambia 'push: false' a 'push: true':
+      # =========================================================================
+      # - name: Log in to DockerHub
+      #   uses: docker/login-action@v3
+      #   with:
+      #     username: ${{ secrets.DOCKER_USERNAME }}
+      #     password: ${{ secrets.DOCKER_PASSWORD }}
 
+      - name: Build backend image
+        uses: docker/build-push-action@v6
+        with:
+          # Corregido: ruta real al contexto y Dockerfile del backend dentro de src/
+          context: ./src/backend
+          file: ./src/backend/Dockerfile
+          # NOTA: Cambiado a false temporalmente para evitar que el pipeline falle por falta de login
+          # Cámbialo a true una vez configurados los Secrets de DockerHub arriba.
+          push: false
+          tags: jacaranda22/backend:${{ github.sha }}
 
-    publish_build_main:
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        name: Build and Publish Docker Image for Main
-        runs-on: ubuntu-latest
-        steps:
-            
-        - name: Checkout repository
-          uses: actions/checkout@v4
-
-        - name: Set up Docker Buildx
-          uses: docker/setup-buildx-action@v3
-
-#        - name: Log in to DockerHub
-#          uses: docker/login-action@v2
-#          with:
-#            username: ${{ secrets.DOCKER_USERNAME }}
-#            password: ${{ secrets.DOCKER_PASSWORD }}
-
-        - name: Build and push backend image
-          uses: docker/build-push-action@v6
-          with:
-            context: ./backend
-            file: ./backend/Dockerfile
-            push: true
-            tags: jacaranda22/backend:${{ github.sha }}
-
-        - name: Build and push frontend image
-          uses: docker/build-push-action@v6
-          with:
-            context: ./frontend
-            file: ./frontend/Dockerfile
-            push: true
-            tags: jacaranda22/frontend:${{ github.sha }}
+      - name: Build frontend image
+        uses: docker/build-push-action@v6
+        with:
+          # Corregido: ruta real al contexto y Dockerfile del frontend dentro de src/
+          context: ./src/frontend
+          file: ./src/frontend/Dockerfile
+          # NOTA: Cambiado a false temporalmente para evitar que el pipeline falle por falta de login
+          push: false
+          tags: jacaranda22/frontend:${{ github.sha }}
