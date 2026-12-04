@@ -65,7 +65,7 @@ describe('🔒 Pruebas de Seguridad – Backend', () => {
             ];
 
             for (const payload of payloadsSQLi) {
-                const res = await request(app).get(`/api/v2/integrantes/${encodeURIComponent(payload)}`);
+                const res = await request(app).get(`/api/v3/integrantes/${encodeURIComponent(payload)}`);
                 // Debe rechazar con 404 o 400 de forma controlada, nunca 500 con volcado de sintaxis SQLite
                 expect([400, 404]).toContain(res.statusCode);
                 if (res.body && res.body.error) {
@@ -78,7 +78,7 @@ describe('🔒 Pruebas de Seguridad – Backend', () => {
             const payloadMalicioso = "Robert'); DROP TABLE integrantes;--";
             
             const resCrear = await request(app)
-                .post('/api/v2/integrantes')
+                .post('/api/v3/integrantes')
                 .send({
                     nombre: payloadMalicioso,
                     rol: 'artista'
@@ -88,7 +88,7 @@ describe('🔒 Pruebas de Seguridad – Backend', () => {
             expect(resCrear.body.nombre).toBe(payloadMalicioso);
 
             // Verificar que la tabla no fue borrada y el endpoint sigue operativo
-            const resListar = await request(app).get('/api/v2/integrantes');
+            const resListar = await request(app).get('/api/v3/integrantes');
             expect(resListar.statusCode).toBe(200);
             expect(Array.isArray(resListar.body)).toBe(true);
         });
@@ -102,7 +102,7 @@ describe('🔒 Pruebas de Seguridad – Backend', () => {
             const origenMalicioso = 'http://sitio-malicioso-hacker.com';
             
             const res = await request(app)
-                .get('/api/v2/integrantes')
+                .get('/api/v3/integrantes')
                 .set('Origin', origenMalicioso);
 
             // El servidor no debe conceder acceso al origen atacante en la cabecera Access-Control-Allow-Origin
@@ -114,7 +114,7 @@ describe('🔒 Pruebas de Seguridad – Backend', () => {
         test('Permite orígenes autorizados legítimos en la whitelist', async () => {
             const origenValido = 'http://localhost:5173';
             const res = await request(app)
-                .get('/api/v2/integrantes')
+                .get('/api/v3/integrantes')
                 .set('Origin', origenValido);
 
             expect(res.statusCode).toBe(200);
@@ -131,7 +131,7 @@ describe('🔒 Pruebas de Seguridad – Backend', () => {
             const payloadGrande = 'A'.repeat(60 * 1024);
 
             const res = await request(app)
-                .post('/api/v2/integrantes')
+                .post('/api/v3/integrantes')
                 .set('Content-Type', 'application/json')
                 .send(JSON.stringify({
                     nombre: 'Test Overflow',
@@ -151,7 +151,7 @@ describe('🔒 Pruebas de Seguridad – Backend', () => {
             const payloadModerado = 'B'.repeat(5 * 1024);
 
             const res = await request(app)
-                .post('/api/v2/integrantes')
+                .post('/api/v3/integrantes')
                 .send({
                     nombre: payloadModerado,
                     rol: 'productor'

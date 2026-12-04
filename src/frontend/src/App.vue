@@ -35,23 +35,28 @@ import IntroLogoLoader from './components/IntroLogoLoader.vue';
 import logoUrl from './assets/logo.png';
 
 // -----------------------------------------------------------------------------
-// ESTADO REACTIVO: Control de la pantalla de bienvenida / animación del logo
-// - mostrandoIntro (ref booleano): inicia en true para exhibir la animación al abrir el sitio.
+// ESTADO REACTIVO: Control de la pantalla de carga / animación de entrada
+// - mostrandoIntro (ref booleano): inicia en true para exhibir el loading al abrir el sitio.
+// - esCargaInicial (ref booleano): true solo en la primera apertura para avanzar
+//   automáticamente al completar la carga (100%). Al reabrir desde el logo queda en false.
 // -----------------------------------------------------------------------------
 const mostrandoIntro = ref(true);
+const esCargaInicial = ref(true);
 
 /**
  * FUNCIÓN: finalizarIntro()
  * ¿Qué hace? Cambia el estado reactivo 'mostrandoIntro' a false para ocultar la
- * pantalla de animación y dar paso a la consola del estudio.
+ * pantalla de carga/animación y dar paso a la consola del estudio.
+ * También marca esCargaInicial en false para futuras visualizaciones manuales.
  */
 function finalizarIntro() {
   mostrandoIntro.value = false;
+  esCargaInicial.value = false;
 }
 
 /**
  * FUNCIÓN: verIntro()
- * ¿Qué hace? Activa nuevamente la animación de bienvenida en pantalla completa
+ * ¿Qué hace? Activa nuevamente la animación en pantalla completa
  * cuando el usuario hace clic o presiona Enter/Espacio en el logo superior izquierdo.
  */
 function verIntro() {
@@ -80,12 +85,14 @@ function cambiarSeccion(nuevaSeccion) {
   -->
   <Transition name="fade-intro">
     <!--
-      COMPONENTE DE ANIMACIÓN: <IntroLogoLoader>
+      COMPONENTE DE ANIMACIÓN / LOADING: <IntroLogoLoader>
       - v-if="mostrandoIntro": Se inserta en el DOM cuando mostrandoIntro es true.
-      - @continue="finalizarIntro": Escucha el evento 'continue' al presionar "Entrar al Estudio".
+      - :auto-advance="esCargaInicial": En la carga inicial entra automáticamente al llegar al 100%.
+      - @continue="finalizarIntro": Escucha el evento 'continue' al finalizar la carga o presionar "Entrar al Estudio".
     -->
     <IntroLogoLoader
       v-if="mostrandoIntro"
+      :auto-advance="esCargaInicial"
       @continue="finalizarIntro"
     />
   </Transition>
@@ -186,7 +193,7 @@ function cambiarSeccion(nuevaSeccion) {
 }
 
 /* =============================================================================
-   ESTILOS Y ANIMACIONES DEL LOGO SUPERIOR IZQUIERDO
+   ESTILOS Y ANIMACIONES DEL LOGO SUPERIOR IZQUIERDO (PALETA CLARA JACARANDÁ)
    ============================================================================= */
 .marca-interactiva {
   cursor: pointer;
@@ -198,11 +205,11 @@ function cambiarSeccion(nuevaSeccion) {
 }
 
 .marca-interactiva:hover {
-  background-color: rgba(229, 152, 59, 0.08);
+  background-color: rgba(107, 79, 187, 0.08);
 }
 
 .marca-interactiva:focus-visible {
-  outline: 2px solid var(--accent-warm, #e5983b);
+  outline: 2px solid var(--accent, #6b4fbb);
   outline-offset: 2px;
 }
 
@@ -216,7 +223,7 @@ function cambiarSeccion(nuevaSeccion) {
   height: 48px;
 }
 
-/* Imagen del logo con animación de respiración y pulsación cálida */
+/* Imagen del logo con respiración suave y fusión limpia sobre fondo claro */
 .logo.logo-vivo {
   position: relative;
   z-index: 2;
@@ -224,16 +231,17 @@ function cambiarSeccion(nuevaSeccion) {
   width: auto;
   object-fit: contain;
   display: block;
+  mix-blend-mode: multiply;
   animation: logo-respiracion 3.6s ease-in-out infinite;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
 }
 
-/* Ondas acústicas concéntricas que se expanden hacia afuera */
+/* Ondas acústicas concéntricas en violeta Jacarandá */
 .onda-acustica {
   position: absolute;
   inset: 0px;
   border-radius: 50%;
-  border: 1.5px solid var(--accent-warm, #e5983b);
+  border: 1.5px solid var(--accent-warm, #7c5cdb);
   opacity: 0;
   pointer-events: none;
   z-index: 1;
@@ -247,13 +255,13 @@ function cambiarSeccion(nuevaSeccion) {
   animation: onda-expansion 3.6s ease-out infinite 1.8s;
 }
 
-/* Brillo analógico de filamento / válvula en segundo plano */
+/* Halo suave lavanda detrás del logo */
 .brillo-filamento {
   position: absolute;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(229, 152, 59, 0.65) 0%, rgba(147, 112, 219, 0.25) 55%, transparent 100%);
+  background: radial-gradient(circle, rgba(124, 92, 219, 0.26) 0%, rgba(192, 132, 39, 0.1) 55%, transparent 100%);
   filter: blur(6px);
   z-index: 0;
   animation: brillo-valvular 3.6s ease-in-out infinite alternate;
@@ -263,11 +271,11 @@ function cambiarSeccion(nuevaSeccion) {
 /* Efecto al pasar el cursor (hover) por la marca */
 .marca-interactiva:hover .logo.logo-vivo {
   transform: scale(1.12) rotate(-2deg);
-  filter: drop-shadow(0 0 14px rgba(229, 152, 59, 0.85)) drop-shadow(0 0 22px rgba(147, 112, 219, 0.5));
+  filter: drop-shadow(0 0 10px rgba(107, 79, 187, 0.45));
 }
 
 .marca-interactiva:hover .titulo-sitio {
-  color: var(--accent-warm, #e5983b);
+  color: var(--accent, #6b4fbb);
   transition: color 0.2s ease;
 }
 
@@ -286,9 +294,9 @@ function cambiarSeccion(nuevaSeccion) {
   font-family: var(--font-mono, monospace);
   font-size: 0.58rem;
   font-weight: 700;
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
   letter-spacing: 0.08em;
@@ -301,26 +309,24 @@ function cambiarSeccion(nuevaSeccion) {
    KEYFRAMES DE ANIMACIÓN
    ============================================================================= */
 
-/* Respiración suave del logo */
 @keyframes logo-respiracion {
   0%, 100% {
     transform: scale(1);
-    filter: drop-shadow(0 2px 8px rgba(229, 152, 59, 0.35));
+    filter: drop-shadow(0 2px 6px rgba(107, 79, 187, 0.18));
   }
   50% {
     transform: scale(1.05);
-    filter: drop-shadow(0 0 12px rgba(229, 152, 59, 0.65)) drop-shadow(0 0 18px rgba(147, 112, 219, 0.35));
+    filter: drop-shadow(0 4px 12px rgba(107, 79, 187, 0.36));
   }
 }
 
-/* Expansión periódica de ondas de sonido */
 @keyframes onda-expansion {
   0% {
     transform: scale(0.7);
-    opacity: 0.75;
+    opacity: 0.65;
   }
   60% {
-    opacity: 0.25;
+    opacity: 0.22;
   }
   100% {
     transform: scale(1.55);
@@ -328,7 +334,6 @@ function cambiarSeccion(nuevaSeccion) {
   }
 }
 
-/* Fluctuación del calor de válvula valvular */
 @keyframes brillo-valvular {
   0% {
     opacity: 0.35;
@@ -340,14 +345,13 @@ function cambiarSeccion(nuevaSeccion) {
   }
 }
 
-/* Pulso del indicador LIVE */
 @keyframes pulso-en-vivo {
   0%, 100% {
-    opacity: 0.7;
+    opacity: 0.78;
   }
   50% {
     opacity: 1;
-    text-shadow: 0 0 6px rgba(52, 211, 153, 0.8);
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.3);
   }
 }
 </style>

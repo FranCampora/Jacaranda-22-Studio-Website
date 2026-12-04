@@ -13,28 +13,28 @@ describe('🔥 Smoke Tests – Backend (Jacaranda 22)', () => {
     expect(res.body).toHaveProperty('status', 'OK');
   });
 
-  test('GET /api/v2/integrantes responde 200 y retorna una lista', async () => {
-    const res = await request(app).get('/api/v2/integrantes');
+  test('GET /api/v3/integrantes responde 200 y retorna una lista', async () => {
+    const res = await request(app).get('/api/v3/integrantes');
     expect(res.statusCode).toBe(200);
     expect(Array.isArray(res.body)).toBe(true);
   });
 
-  test('POST /api/v2/integrantes crea un integrante básico (status 201)', async () => {
+  test('POST /api/v3/integrantes crea un integrante básico (status 201)', async () => {
     const res = await request(app)
-      .post('/api/v2/integrantes')
+      .post('/api/v3/integrantes')
       .send({ nombre: 'Smoke Tester', rol: 'QA' });
     expect(res.statusCode).toBe(201);
     expect(res.body).toHaveProperty('id');
   });
 
-  test('GET /api/v2/proyectos responde 200 y retorna una lista', async () => {
-    const res = await request(app).get('/api/v2/proyectos');
+  test('GET /api/v3/proyectos responde 200 y retorna una lista', async () => {
+    const res = await request(app).get('/api/v3/proyectos');
     expect(res.statusCode).toBe(200);
     expect(Array.isArray(res.body)).toBe(true);
   });
 
-  test('GET /api/v2/reportes responde 200 y retorna los tipos o resumen general', async () => {
-    const res = await request(app).get('/api/v2/reportes?tipo=general');
+  test('GET /api/v3/reportes responde 200 y retorna los tipos o resumen general', async () => {
+    const res = await request(app).get('/api/v3/reportes?tipo=general');
     expect(res.statusCode).toBe(200);
     expect(res.body).toHaveProperty('tipo', 'general');
   });

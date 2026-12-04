@@ -1,65 +1,67 @@
 /* =============================================================================
-   JACARANDÁ 22 STUDIO — VINTAGE ANALOGUE WARMTH DESIGN SYSTEM
-   Inspirado en consolas de grabación legendarias, previo valvular y audio analógico.
-   Construido siguiendo las directrices de craft y jerarquía de Impeccable.
+   JACARANDÁ 22 STUDIO — LIGHT BOTANICAL STUDIO DESIGN SYSTEM
+   Paleta luminosa inspirada en la flor del jacarandá (lavanda y violeta suave)
+   combinada con marfil cálido y tinta pizarra para máxima claridad y armonía
+   con el logotipo del estudio.
    ============================================================================= */
 
 :root {
-  /* Tipografías con carácter de estudio boutique & consola analógica */
+  /* Tipografías con carácter de estudio boutique */
   --font-brand: 'Cinzel', serif;
   --font-heading: 'Syne', -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Fondo acústico y superficies tipo chasis / rack */
-  --bg-app: #0e0d0c;
-  --bg-card: #171513;
-  --bg-card-hover: #1f1c19;
-  --bg-input: #12100e;
-  --bg-elevated: #23201c;
+  /* Fondo luminoso marfil-lavanda y superficies claras */
+  --bg-app: #f7f5fb;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f3effa;
+  --bg-input: #fcfbfe;
+  --bg-elevated: #f2eef9;
 
-  /* Bordes de consola y ranuras */
-  --border-color: #2e2822;
-  --border-subtle: #221d18;
-  --border-focus: #e5983b;
+  /* Bordes suaves y limpios */
+  --border-color: #e3ddf0;
+  --border-subtle: #ede9f5;
+  --border-focus: #6b4fbb;
 
-  /* Tipografía cálida (cream on dark charcoal) */
-  --text-main: #f5ece1;
-  --text-muted: #a89c8d;
-  --text-dim: #73685a;
+  /* Tipografía de alto contraste sobre fondos claros */
+  --text-main: #1f1b2e;
+  --text-muted: #5a5270;
+  --text-dim: #857d99;
 
-  /* Acento Ámbar / VU-meter cálido & Jacarandá sutil */
-  --accent: #d97706;
-  --accent-warm: #e5983b;
-  --accent-glow: rgba(229, 152, 59, 0.22);
-  --accent-hover: #f59e0b;
-  --accent-active: #b45309;
-  --accent-light: #fef3c7;
-  --accent-jacaranda: #9370db;
-  --accent-jacaranda-glow: rgba(147, 112, 219, 0.15);
+  /* Acento Jacarandá (Violeta / Lavanda) & detalle cálido sutil */
+  --accent: #6b4fbb;
+  --accent-warm: #7c5cdb;
+  --accent-glow: rgba(107, 79, 187, 0.18);
+  --accent-hover: #5b3fa8;
+  --accent-active: #4c3391;
+  --accent-light: #efeafd;
+  --accent-gold: #b87c24;
+  --accent-jacaranda: #7c5cdb;
+  --accent-jacaranda-glow: rgba(124, 92, 219, 0.14);
 
-  /* Señales e indicadores analógicos */
-  --success-bg: rgba(16, 185, 129, 0.12);
-  --success-border: #10b981;
-  --success-text: #34d399;
+  /* Señales e indicadores de estado */
+  --success-bg: #ecfdf5;
+  --success-border: #6ee7b7;
+  --success-text: #047857;
 
-  --danger-bg: rgba(225, 29, 72, 0.14);
-  --danger-border: #e11d48;
-  --danger-text: #fb7185;
+  --danger-bg: #fff1f2;
+  --danger-border: #fda4af;
+  --danger-text: #be123c;
 
-  /* Zebra striping para filas pares */
-  --bg-row-alt: #1c1a17;
-  --bg-row-hover: rgba(229, 152, 59, 0.06);
+  /* Zebra striping para filas pares en tablas */
+  --bg-row-alt: #faf8fe;
+  --bg-row-hover: rgba(107, 79, 187, 0.055);
 
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  /* Sombras y biselados analógicos de consola */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.55);
-  --shadow-glow: 0 0 16px var(--accent-glow);
+  /* Sombras suaves para tarjetas claras */
+  --shadow-sm: 0 2px 8px rgba(31, 27, 46, 0.05);
+  --shadow-md: 0 8px 24px rgba(31, 27, 46, 0.08);
+  --shadow-glow: 0 4px 16px var(--accent-glow);
 }
 
 * {
@@ -68,7 +70,7 @@
 
 ::selection {
   background-color: var(--accent-warm);
-  color: #0e0d0c;
+  color: #ffffff;
 }
 
 body {
@@ -93,7 +95,7 @@ body::-webkit-scrollbar-track {
   background: var(--bg-app);
 }
 body::-webkit-scrollbar-thumb {
-  background: var(--border-color);
+  background: #d3cbe5;
   border-radius: var(--radius-sm);
 }
 body::-webkit-scrollbar-thumb:hover {
@@ -104,10 +106,11 @@ body::-webkit-scrollbar-thumb:hover {
    BARRA SUPERIOR & NAVEGACIÓN
    ============================================================================= */
 .barra-superior {
-  background-color: rgba(20, 18, 16, 0.94);
+  background-color: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 1px 6px rgba(31, 27, 46, 0.04);
   padding: 0.85rem 2rem;
   display: flex;
   align-items: center;
@@ -129,7 +132,8 @@ body::-webkit-scrollbar-thumb:hover {
   width: auto;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 2px 8px rgba(229, 152, 59, 0.25));
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 2px 6px rgba(107, 79, 187, 0.16));
   transition: transform 0.2s ease;
 }
 
@@ -165,7 +169,7 @@ body::-webkit-scrollbar-thumb:hover {
 .navegacion {
   display: flex;
   gap: 0.35rem;
-  background-color: #12100e;
+  background-color: #f1edf9;
   padding: 0.3rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
@@ -177,7 +181,7 @@ body::-webkit-scrollbar-thumb:hover {
   color: var(--text-muted);
   padding: 0.5rem 1.1rem;
   font-size: 0.86rem;
-  font-weight: 500;
+  font-weight: 600;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.18s ease;
@@ -189,15 +193,15 @@ body::-webkit-scrollbar-thumb:hover {
 
 .pestaña:hover {
   color: var(--text-main);
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: rgba(255, 255, 255, 0.75);
 }
 
 .pestaña.activa {
-  color: #110e0a;
-  background: linear-gradient(180deg, #f5a847 0%, #d97706 100%);
+  color: #ffffff;
+  background: linear-gradient(180deg, #7c5cdb 0%, #6344bf 100%);
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.35);
-  border-color: #f5a847;
+  box-shadow: 0 2px 10px rgba(107, 79, 187, 0.28);
+  border-color: #6344bf;
 }
 
 /* =============================================================================
@@ -243,7 +247,7 @@ body::-webkit-scrollbar-thumb:hover {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--accent-warm);
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-top: 1.25rem;
@@ -251,7 +255,7 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 /* =============================================================================
-   FORMULARIOS Y ENTRADAS (ESTILO CONSOLA)
+   FORMULARIOS Y ENTRADAS (ESTILO LUMINOSO)
    ============================================================================= */
 form {
   background: var(--bg-card);
@@ -260,6 +264,11 @@ form {
   padding: 1.6rem;
   box-shadow: var(--shadow-sm);
   margin-bottom: 2rem;
+}
+
+form.formulario-anidado {
+  margin-top: 1rem;
+  background-color: var(--bg-elevated);
 }
 
 .fila-formulario {
@@ -292,7 +301,7 @@ input[type="tel"],
 select,
 textarea {
   background-color: var(--bg-input);
-  border: 1px solid var(--border-color);
+  border: 1px solid #d7cfe8;
   color: var(--text-main);
   border-radius: var(--radius-sm);
   padding: 0.65rem 0.85rem;
@@ -306,7 +315,7 @@ input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--accent-warm);
+  border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
@@ -327,9 +336,7 @@ select {
 }
 
 /* =============================================================================
-   BOTONES ANALÓGICOS REDISEÑADOS (VINTAGE CONSOLE HARDWARE BUTTONS)
-   Aspecto de hardware premium: degradé de aluminio anodizado/baquelita,
-   borde con relieve sutil y respuesta física activa.
+   BOTONES CLAROS Y REFINADOS
    ============================================================================= */
 button,
 .btn,
@@ -344,7 +351,7 @@ button,
   font-family: inherit;
   font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.25px;
   padding: 0.58rem 1.15rem;
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -354,77 +361,74 @@ button,
   user-select: none;
 }
 
-/* 1. Botón Primario: Acento Ámbar / Switch de Consola iluminado */
+/* 1. Botón Primario: Acento Jacarandá */
 .boton-primario,
 .btn-primario {
-  background: linear-gradient(180deg, #f5a847 0%, #d97706 100%);
-  color: #120e0a;
-  border: 1px solid #f5a847;
-  border-bottom-color: #b45309;
-  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(180deg, #7c5cdb 0%, #6344bf 100%);
+  color: #ffffff;
+  border: 1px solid #6344bf;
+  border-bottom-color: #4f35a1;
+  box-shadow: 0 2px 8px rgba(107, 79, 187, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .boton-primario:hover,
 .btn-primario:hover {
-  background: linear-gradient(180deg, #fbbf24 0%, #ea580c 100%);
-  box-shadow: 0 3px 12px rgba(217, 119, 6, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background: linear-gradient(180deg, #8b6de6 0%, #6b4fbb 100%);
+  box-shadow: 0 4px 14px rgba(107, 79, 187, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transform: translateY(-1px);
 }
 
 .boton-primario:active,
 .btn-primario:active {
-  background: #d97706;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  background: #5b3fa8;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
   transform: translateY(1px);
 }
 
-/* 2. Botón Secundario: Módulo de chasis oscuro con borde biselado */
+/* 2. Botón Secundario: Tarjeta limpia con borde suave */
 .boton-secundario,
 .btn-secundario {
-  background: linear-gradient(180deg, #28241f 0%, #1e1b17 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f2fa 100%);
   color: var(--text-main);
-  border: 1px solid #3d352b;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid #d7cfe8;
+  box-shadow: 0 1px 3px rgba(31, 27, 46, 0.06);
 }
 
 .boton-secundario:hover,
 .btn-secundario:hover {
-  background: linear-gradient(180deg, #332e27 0%, #25211c 100%);
-  border-color: var(--accent-warm);
-  color: #fff;
+  background: #f1edf9;
+  border-color: var(--accent);
+  color: var(--accent-active);
   transform: translateY(-1px);
 }
 
 .boton-secundario:active,
 .btn-secundario:active {
-  background: #181512;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  background: #e8e1f5;
   transform: translateY(1px);
 }
 
-/* 3. Botón Peligro: Indicador Mute / Corte analógico */
+/* 3. Botón Peligro: Rosa claro con texto carmesí legible */
 .boton-peligro,
 .btn-peligro {
-  background: linear-gradient(180deg, #2d161b 0%, #221014 100%);
-  color: #fb7185;
-  border: 1px solid #571e28;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  background: #fff1f2;
+  color: #be123c;
+  border: 1px solid #fecdd3;
+  box-shadow: 0 1px 2px rgba(190, 18, 60, 0.06);
 }
 
 .boton-peligro:hover,
 .btn-peligro:hover {
-  background: linear-gradient(180deg, #e11d48 0%, #be123c 100%);
+  background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
   color: #ffffff;
-  border-color: #f43f5e;
-  box-shadow: 0 2px 8px rgba(225, 29, 72, 0.4);
+  border-color: #e11d48;
+  box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25);
   transform: translateY(-1px);
 }
 
 .boton-peligro:active,
 .btn-peligro:active {
-  background: #9f1239;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  background: #be123c;
   transform: translateY(1px);
 }
 
@@ -437,14 +441,13 @@ button,
 }
 
 .boton-filtro:hover {
-  color: var(--text-main);
-  border-color: var(--text-muted);
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-light);
 }
 
 /* =============================================================================
    TABLAS EN COLUMNAS CON ZEBRA STRIPING PARA FILAS PARES
-   Filas pares (`tbody tr:nth-child(even)`) con tonalidad diferenciada para
-   máxima legibilidad y contraste visual tipo hoja de cálculo/consola técnica.
    ============================================================================= */
 .contenedor-tabla {
   background: var(--bg-card);
@@ -466,10 +469,10 @@ table,
 
 thead th {
   font-family: var(--font-mono);
-  background-color: #141210;
+  background-color: #f3effa;
   color: var(--text-muted);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
   padding: 0.85rem 1rem;
@@ -495,14 +498,14 @@ tbody td:last-child {
   border-right: none;
 }
 
-/* FILAS IMPARES: Color base del chasis */
+/* FILAS IMPARES: Blanco limpio */
 tbody tr:nth-child(odd) {
-  background-color: #171513;
+  background-color: #ffffff;
 }
 
-/* FILAS PARES (ZEBRA-STRIPING): Tonalidad ligeramente más clara del mismo matiz */
+/* FILAS PARES (ZEBRA-STRIPING): Tinte lavanda muy sutil */
 tbody tr:nth-child(even) {
-  background-color: var(--bg-row-alt); /* #1c1a17 */
+  background-color: var(--bg-row-alt);
 }
 
 /* Hover en cualquier fila */
@@ -522,26 +525,27 @@ tbody tr:hover {
   padding: 0.38rem 0.7rem;
   font-size: 0.78rem;
   border-radius: var(--radius-xs);
-  background: linear-gradient(180deg, #26221c 0%, #1a1714 100%);
-  border: 1px solid #383228;
+  background: #ffffff;
+  border: 1px solid #d7cfe8;
   color: var(--text-main);
 }
 
 .acciones-tabla button:hover {
-  border-color: var(--accent-warm);
-  color: #fff;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
   transform: translateY(-1px);
 }
 
 .acciones-tabla button.boton-peligro {
-  background: linear-gradient(180deg, #2d161b 0%, #200f13 100%);
-  border-color: #4d1c24;
-  color: #fb7185;
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
 }
 
 .acciones-tabla button.boton-peligro:hover {
-  background: linear-gradient(180deg, #e11d48 0%, #be123c 100%);
-  border-color: #f43f5e;
+  background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+  border-color: #e11d48;
   color: #ffffff;
 }
 
@@ -549,7 +553,7 @@ tbody tr:hover {
    PANEL DE DETALLE / DRAWER
    ============================================================================= */
 .panel-detalle {
-  background: #1c1916;
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 1.6rem;
@@ -585,7 +589,7 @@ tbody tr:hover {
 }
 
 .tarjeta {
-  background: #151311;
+  background: #faf8fe;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 1.1rem 1.3rem;
@@ -599,7 +603,7 @@ tbody tr:hover {
   font-size: 1.65rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--accent-warm);
+  color: var(--accent);
 }
 
 /* =============================================================================
@@ -630,10 +634,11 @@ tbody tr:hover {
 .footer-estudio {
   margin-top: auto;
   border-top: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.75);
   padding: 1.25rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: var(--text-dim);
+  color: var(--text-muted);
   font-size: 0.82rem;
 }

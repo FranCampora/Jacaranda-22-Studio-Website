@@ -332,7 +332,7 @@ onMounted(() => {
       </div>
 
       <!-- Asignación de Integrante al Proyecto -->
-      <form @submit.prevent="asignarNuevoIntegrante" style="margin-top: 1rem; background-color: #fafafa;">
+      <form @submit.prevent="asignarNuevoIntegrante" class="formulario-anidado">
         <h4 style="margin-top: 0;">Asignar Integrante al Proyecto</h4>
         <div class="fila-formulario">
           <div class="campo">
